@@ -1,0 +1,43 @@
+package com.example.reggie.common;
+
+import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.example.reggie.common.BaseContent;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.reflection.MetaObject;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
+
+@Slf4j
+@Component
+public class MyMetaObjecthandler implements MetaObjectHandler {
+    /**
+     *插入操作，自动填充
+     * @param metaObject
+     */
+    @Override
+    public void insertFill(MetaObject metaObject) {
+        log.info("公共字段字段填充insert");
+        log.info(metaObject.toString());
+        BaseContent baseContent = new BaseContent();
+        metaObject.setValue("createTime", LocalDateTime.now());
+        metaObject.setValue("updateTime", LocalDateTime.now());
+        metaObject.setValue("createUser", baseContent.getCurrentId());
+        metaObject.setValue("updateUser", baseContent.getCurrentId());
+
+    }
+
+    /**
+     *修改操作，自动填充
+     * @param metaObject
+     */
+    @Override
+    public void updateFill(MetaObject metaObject) {
+        log.info("公共字段字段填充update");
+        log.info(metaObject.toString());
+        BaseContent baseContent = new BaseContent();
+        metaObject.setValue("updateTime", LocalDateTime.now());
+        metaObject.setValue("updateUser", baseContent.getCurrentId());
+    }
+
+}
