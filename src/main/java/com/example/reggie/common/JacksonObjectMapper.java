@@ -1,4 +1,4 @@
-package com.example.reggic.common;
+package com.example.reggie.common;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;

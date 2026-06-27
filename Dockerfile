@@ -1,4 +1,4 @@
-FROM openjdk:8-jdk-alpine
+FROM eclipse-temurin:21-jdk-alpine
 
 LABEL maintainer="takeout"
 

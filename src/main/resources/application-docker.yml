@@ -23,8 +23,8 @@ mybatis-plus:
     db-config:
       id-type: ASSIGN_ID
 
-reggic:
-  path: ${REGGIC_PATH:/app/upload/}
+reggie: 
+  path: ${REGGIE_PATH:/app/upload/}
 
 logging:
   config: classpath:logback-spring.xml
